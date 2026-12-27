@@ -1,11 +1,13 @@
 import { motion } from "framer-motion";
 import { FaArrowRight } from "react-icons/fa";
 import { useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import "./Hero.css";
 
 export default function Hero() {
 
     const heroRef = useRef(null);
+    const navigate = useNavigate();
 
     const [offset, setOffset] = useState(0);
     const [introModalOpen, setIntroModalOpen] = useState(false);
@@ -211,6 +213,7 @@ export default function Hero() {
                             }}
 
                             className="primaryHeroButton"
+                            onClick={() => navigate("/quiz")}
 
                         >
 

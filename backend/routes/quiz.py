@@ -9,7 +9,7 @@ from services.quiz_ml import predict_level
 import requests
 router = APIRouter()
 
-client = genai.Client(api_key=GEMINI_API_KEY)
+client = genai.Client(api_key=GEMINI_API_KEY) if GEMINI_API_KEY else None
 
 @router.get('/dashboard')
 def dashboard(current_user=Depends(get_current_user)):
@@ -218,6 +218,9 @@ def leaderboard(current_user=Depends(get_current_user)):
             'rank': rank,
             'name': user.get('name') or user.get('username') or 'Explorer',
             'score': user.get('highest_score', 0),
+            'highest_score': user.get('highest_score', 0),
+            'average_accuracy': user.get('average_accuracy', 0),
+            'total_attempts': user.get('total_attempts', 0),
             'level': user.get('level', 'easy')
         })
         rank += 1
@@ -305,7 +308,7 @@ def ai_doubt_clearer(message: quiz.ChatMessage, current_user=Depends(get_current
         "parts": [{"text": message.message}]
     })
     
-    if not GEMINI_API_KEY:
+    if not GEMINI_API_KEY or client is None:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Gemini API Key is not configured on the server."

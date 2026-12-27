@@ -2768,7 +2768,7 @@ export default function QuizPage() {
                                                     color: "#BBBBBB",
                                                 }}
                                             >
-                                                Highest Score : {user.highest_score}
+                                                Highest Score : {user.highest_score ?? user.score ?? 0}
                                             </p>
 
                                             <p
@@ -2906,7 +2906,7 @@ export default function QuizPage() {
                                                         color: "#58D68D",
                                                     }}
                                                 >
-                                                    {user.highest_score}
+                                                    {user.highest_score ?? user.score ?? 0}
                                                 </td>
 
                                                 <td

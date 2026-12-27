@@ -5,6 +5,7 @@ load_dotenv()
 
 MONGO_URI = os.getenv("MONGO_URI")
 DATABASE_NAME = os.getenv("DATABASE_NAME")
+REDIS_URL = os.getenv("REDIS_URL") or os.getenv("REDIS_URI")
 SECRET_KEY = os.getenv("SECRET_KEY")
 ALGORITHM = os.getenv("ALGORITHM")
 EXPIRY_TIME = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "30"))

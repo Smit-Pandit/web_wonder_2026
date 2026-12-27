@@ -73,7 +73,7 @@ export default function ResearchDossier() {
     return () => {
       active = false;
     };
-  }, [slug]);
+  }, [slug, token]);
 
   const handleCommentSubmit = async (e) => {
     e.preventDefault();
@@ -259,7 +259,7 @@ export default function ResearchDossier() {
 
               <div className="dossierContent">
                 <h3>Abstract</h3>
-                <p>{item.fullContent}</p>
+                <p>{item.fullContent || item.abstract}</p>
               </div>
 
               {/* Dossier Discussion / Comments Section */}
@@ -284,7 +284,7 @@ export default function ResearchDossier() {
                             <div>
                               <p className="commentAuthor">{comment.author}</p>
                               <span className="commentDate">
-                                {comment.createdAt ? new Date(comment.createdAt).toLocaleString() : ""}
+                                {comment.date || (comment.createdAt ? new Date(comment.createdAt).toLocaleString() : "")}
                               </span>
                             </div>
                           </div>

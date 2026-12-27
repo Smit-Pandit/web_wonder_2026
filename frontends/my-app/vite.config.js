@@ -8,8 +8,8 @@ export default defineConfig({
     port: 3000,
     proxy: {
       '/api': {
-        // FastAPI is served on port 5000 (see backend startup command).
-        target: '',
+        // FastAPI is served on port 5001 by default (see backend/main.py).
+        target: 'http://127.0.0.1:5001',
         changeOrigin: true,
         ws: true,
         rewrite: (path) => path.replace(/^\/api/, '')

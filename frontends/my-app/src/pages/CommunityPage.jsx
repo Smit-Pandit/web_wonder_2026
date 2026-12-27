@@ -148,7 +148,7 @@ export default function CommunityPage() {
       if (reconnectTimer) clearTimeout(reconnectTimer);
       if (ws) ws.close();
     };
-  }, []);
+  }, [token]);
 
   // Handle Live WebSocket Events
   const handleWsMessage = (msg) => {
